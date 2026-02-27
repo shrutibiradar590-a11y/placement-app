@@ -1,4 +1,4 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/ui/Card';
+import { Card, CardHeader, CardTitle, CardContent } from '../components/ui/Card';
 import { BookOpen, FileText, Video, Link as LinkIcon } from 'lucide-react';
 
 const resources = [

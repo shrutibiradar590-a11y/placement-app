@@ -76,7 +76,6 @@ export function generateRoundMapping(
 }
 
 export function generateChecklist(skills: ExtractedSkills): ChecklistItem[] {
-  const allSkills = getAllSkills(skills);
   const checklist: ChecklistItem[] = [];
 
   // Round 1: Basics
@@ -228,7 +227,6 @@ export function generate7DayPlan(skills: ExtractedSkills): DayPlan[] {
 
 export function generateQuestions(skills: ExtractedSkills): string[] {
   const questions: string[] = [];
-  const allSkills = getAllSkills(skills);
 
   // DSA questions
   if (skills.coreCS.includes('DSA') || skills.languages.length > 0) {
@@ -401,7 +399,7 @@ export function updateFinalScore(entry: HistoryEntry): number {
 
   // +2 for each skill marked "I know"
   // -2 for each skill marked "Need practice"
-  Object.entries(entry.skillConfidenceMap).forEach(([skill, confidence]) => {
+  Object.entries(entry.skillConfidenceMap).forEach(([, confidence]) => {
     if (confidence === 'know') {
       score += 2;
     } else {
